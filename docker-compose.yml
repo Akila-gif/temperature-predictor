@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  temperature-api:
+    build: .
+    container_name: temperature-predictor
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./temperature_model.pkl:/app/temperature_model.pkl
+      - ./static:/app/static
+    environment:
+      - FLASK_ENV=production
+    restart: unless-stopped
